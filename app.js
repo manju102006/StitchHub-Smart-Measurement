@@ -380,9 +380,10 @@ async function startCamera() {
     $("#cameraStatus").textContent = "CAMERA ON";
 
     // Enable camera controls.
-    $("#startCamera").disabled = true;
-    $("#captureFrame").disabled = false;
-    $("#stopCamera").disabled = false;
+   $("#startCamera").disabled = true;
+   $("#captureFrame").disabled = false;
+   $("#stopCamera").disabled = false;
+   $("#switchCamera").disabled = false;
 
     const switchButton = $("#switchCamera");
     if (switchButton) switchButton.disabled = false;

@@ -85,7 +85,23 @@
   <span class="pose-indicator"></span>
   <span id="poseStatusText">Body detection not started</span>
 </div>
-              <div class="capture-toolbar"><button class="secondary-btn" id="startCamera">Start camera</button><button class="secondary-btn" id="captureFrame" disabled>Capture view</button><button class="secondary-btn" id="stopCamera" disabled>Stop camera</button></div>
+             <div class="capture-toolbar">
+  <button class="secondary-btn" id="startCamera">
+    Start camera
+  </button>
+
+  <button class="secondary-btn" id="switchCamera" disabled>
+    🔄 Switch camera
+  </button>
+
+  <button class="secondary-btn" id="captureFrame" disabled>
+    Capture view
+  </button>
+
+  <button class="secondary-btn" id="stopCamera" disabled>
+    Stop camera
+  </button>
+</div>
               <div class="capture-progress"><div><span id="captureProgressText">Capture 8 views around the body</span><b id="capturePercent">0%</b></div><div class="progress-track"><i id="captureProgress"></i></div></div>
               <div class="view-points" id="viewPoints"><span class="current">Front</span><span>Front 45°</span><span>Side</span><span>Back 45°</span><span>Back</span><span>Other side</span><span>Side 45°</span><span>Front return</span></div>
               <div class="wizard-actions"><button class="text-btn" data-back="1">← Back</button><button class="primary-btn" id="toMeasurements">Continue to measurements →</button></div>
@@ -107,9 +123,7 @@
           </div>
           <aside class="panel scan-side"><span class="eyebrow">SCAN ASSISTANT</span><div class="assistant-avatar">✦</div><h3>Let's get a good scan.</h3><p class="muted">A few tips to improve capture quality.</p><ul class="assistant-list"><li><i>✓</i> Keep your full body in frame.</li><li><i>✓</i> Use bright, even lighting.</li><li><i>✓</i> Avoid loose or flowing clothes.</li><li><i>✓</i> Keep the camera at waist height.</li></ul><div class="device-box"><span class="eyebrow">DEVICE CHECK</span><b id="deviceName">Checking browser…</b><small id="deviceDetails">Camera support is checked when you start.</small></div><div class="privacy-mini"><span>⌑</span><div><b>Private by default</b><small>Captured frames stay in memory and are cleared when you leave or reset the scan.</small></div></div></aside>
         </div>
-        <button type="button" id="switchCamera" class="btn btn-secondary" disabled>
-  <span>🔄</span> Switch Camera
-</button>
+        
       </section>
 
       <section class="view" id="profiles"><div class="section-heading"><div><span class="eyebrow">YOUR SAVED DATA</span><h2>Measurement profiles</h2><p>Profiles saved locally in this browser.</p></div><button class="primary-btn" data-go="scan">+ New profile</button></div><div id="profilesList" class="saved-list"></div></section>
