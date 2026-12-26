@@ -157,3 +157,67 @@
 .pose-indicator[data-state="error"] {
   background: #d66b61;
 }
+
+#switchCamera {
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+#switchCamera:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .camera-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .camera-controls button {
+    flex: 1 1 45%;
+    min-height: 48px;
+  }
+
+  .camera-wrap {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    max-height: 65vh;
+  }
+}
+
+
+
+.camera-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+#camera {
+  display: none;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+#poseCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.camera-placeholder {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+

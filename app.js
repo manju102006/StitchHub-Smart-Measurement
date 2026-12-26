@@ -25,7 +25,8 @@ const poseConnections = [
   [28, 30],
   [30, 32],
 ];
-
+let currentFacingMode = "environment";
+let availableCameras = [];
 function setPoseStatus(message, state = "loading") {
   const text = document.querySelector("#poseStatusText");
   const indicator = document.querySelector(".pose-indicator");
@@ -342,46 +343,82 @@ function deviceReport() {
   bits.push("Secure context: " + (window.isSecureContext ? "yes" : "no"));
   $("#deviceDetails").textContent = bits.join(" · ");
 }
-async function startCamera() {
-  if (!navigator.mediaDevices?.getUserMedia) {
-    toast("Camera needs HTTPS or localhost.");
-    return;
-  }
 
+async function startCamera() {
   try {
+    if (!navigator.mediaDevices?.getUserMedia) {
+      throw new Error(
+        "Camera API unavailable. Use HTTPS and allow camera access.",
+      );
+    }
+
+    if (stream) {
+      stream.getTracks().forEach((track) => track.stop());
+      stream = null;
+    }
+
     stream = await navigator.mediaDevices.getUserMedia({
-      video: {
-        facingMode: "environment",
-        width: { ideal: 1280 },
-        height: { ideal: 720 },
-      },
       audio: false,
+      video: {
+        facingMode: { ideal: currentFacingMode },
+        width: { ideal: 720 },
+        height: { ideal: 1280 },
+      },
     });
 
-    const video = $("#camera");
+    const camera = $("#camera");
 
-    video.srcObject = stream;
-    video.style.display = "block";
+    camera.srcObject = stream;
+    camera.style.display = "block";
 
+    await camera.play();
+
+    // Show the actual camera preview.
     $("#cameraPlaceholder").style.display = "none";
-    $("#cameraStatus").textContent = "CAMERA ACTIVE";
 
+    // Update camera status.
+    $("#cameraStatus").textContent = "CAMERA ON";
+
+    // Enable camera controls.
     $("#startCamera").disabled = true;
     $("#captureFrame").disabled = false;
     $("#stopCamera").disabled = false;
 
-    await video.play();
+    const switchButton = $("#switchCamera");
+    if (switchButton) switchButton.disabled = false;
 
-    deviceReport();
+    // Restore pose overlay.
+    const poseCanvas = $("#poseCanvas");
+    if (poseCanvas) poseCanvas.style.display = "block";
+
+    // Initialize existing MediaPipe model.
     await initializePoseDetection();
 
-    if (poseLandmarker) {
-      runPoseDetection();
-    }
+    // Start existing skeleton detection.
+    runPoseDetection();
   } catch (error) {
-    console.error("Camera error:", error);
-    toast("Unable to start camera: " + error.message);
+    console.error("Camera startup error:", error);
+
+    if (stream) {
+      stream.getTracks().forEach((track) => track.stop());
+      stream = null;
+    }
+
+    alert("Camera error: " + error.message);
   }
+}
+
+async function switchCamera() {
+  const button = $("#switchCamera");
+
+  if (button) button.disabled = true;
+
+  currentFacingMode =
+    currentFacingMode === "environment" ? "user" : "environment";
+
+  stopCamera();
+
+  await startCamera();
 }
 function stopCamera() {
   stopPoseDetection();
@@ -594,6 +631,9 @@ $("#stopCamera").addEventListener("click", () => {
   toast("Camera stopped.");
 });
 $("#captureFrame").addEventListener("click", captureFrame);
+document
+  .querySelector("#switchCamera")
+  ?.addEventListener("click", switchCamera);
 $("#toMeasurements").addEventListener("click", () => {
   if (frames.length) {
     history.unshift({
