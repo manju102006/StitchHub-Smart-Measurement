@@ -246,3 +246,34 @@
     padding: 12px 6px;
   }
 }
+
+/* Mobile portrait camera preview */
+@media (max-width: 600px) {
+  .camera-wrap {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    height: auto;
+    max-height: 70vh;
+    min-height: 0;
+    overflow: hidden;
+    position: relative;
+    border-radius: 16px;
+  }
+
+  #camera {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  #poseCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+}
+
