@@ -64,7 +64,27 @@
             </div>
             <div class="wizard-page" id="wizard2">
               <span class="eyebrow">02 · CAPTURE</span><h3 id="captureTitle">Capture your views.</h3><p class="muted" id="captureDescription">Keep the phone steady and rotate slowly through each guided view.</p>
-              <div class="camera-wrap"><video id="camera" autoplay playsinline muted></video><canvas id="captureCanvas" hidden></canvas><div class="camera-placeholder" id="cameraPlaceholder"><div class="camera-symbol">◎</div><b>Your camera preview will appear here</b><small>Allow camera access when your browser asks.</small></div><div class="camera-overlay"><span id="cameraStatus">CAMERA NOT STARTED</span><span id="frameCount">0 / 8 VIEWS</span></div></div>
+              <div class="camera-wrap">
+  <video id="camera" autoplay playsinline muted></video>
+  <canvas id="poseCanvas"></canvas>
+  <canvas id="captureCanvas" hidden></canvas>
+
+  <div class="camera-placeholder" id="cameraPlaceholder">
+    <div class="camera-symbol">◎</div>
+    <b>Your camera preview will appear here</b>
+    <small>Allow camera access when your browser asks.</small>
+  </div>
+
+  <div class="camera-overlay">
+    <span id="cameraStatus">CAMERA NOT STARTED</span>
+    <span id="frameCount">0 / 8 VIEWS</span>
+  </div>
+</div>
+
+<div class="pose-status" id="poseStatus">
+  <span class="pose-indicator"></span>
+  <span id="poseStatusText">Body detection not started</span>
+</div>
               <div class="capture-toolbar"><button class="secondary-btn" id="startCamera">Start camera</button><button class="secondary-btn" id="captureFrame" disabled>Capture view</button><button class="secondary-btn" id="stopCamera" disabled>Stop camera</button></div>
               <div class="capture-progress"><div><span id="captureProgressText">Capture 8 views around the body</span><b id="capturePercent">0%</b></div><div class="progress-track"><i id="captureProgress"></i></div></div>
               <div class="view-points" id="viewPoints"><span class="current">Front</span><span>Front 45°</span><span>Side</span><span>Back 45°</span><span>Back</span><span>Other side</span><span>Side 45°</span><span>Front return</span></div>
@@ -94,7 +114,15 @@
       <footer>STITCHHUB SMART MEASUREMENTS <span>·</span> A guided measurement prototype</footer>
     </main>
   </div>
+  <div class="pose-status" id="poseStatus" aria-live="polite">
+  <span class="pose-indicator"></span>
+  <div>
+    <b id="poseStatusTitle">Body detection not started</b>
+    <small id="poseStatusText">Start the camera to check your body position.</small>
+  </div>
+</div>
   <div class="toast" id="toast" role="status"></div>
   <div class="modal-backdrop" id="helpModal"><div class="modal"><button class="modal-close" id="closeHelp">×</button><span class="eyebrow">HOW IT WORKS</span><h2>A guided start, not a magic scanner.</h2><p>This standalone prototype demonstrates camera capture, device checks, a measurement workflow and local profile saving.</p><ul><li>Captured frames are held temporarily in browser memory.</li><li>Measurements must be entered from a physical tape.</li><li>It does not yet reconstruct a metrically accurate 3D body mesh.</li><li>Use a secure HTTPS site or localhost for camera access.</li></ul><button class="primary-btn" id="gotHelp">Got it</button></div></div>
-  <script src="app.js"></script>
+
+ <script type="module" src="app.js"></script>
 </body></html>

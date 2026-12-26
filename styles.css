@@ -3,3 +3,157 @@
 @media(max-width:1050px){.main{padding:27px 27px}.sidebar{width:220px}.main{width:calc(100% - 220px)}.scan-layout{grid-template-columns:minmax(0,1fr) 230px}.hero-copy{padding:35px}.hero h2{font-size:43px}}
 @media(max-width:760px){.sidebar{position:fixed;left:-260px;top:0;bottom:0;z-index:15;width:245px;transition:left .25s;box-shadow:var(--shadow)}.sidebar.open{left:0}.main{width:100%;padding:20px 15px}.mobile-menu{display:block;border:0;background:#e8eee4;color:#536d59;border-radius:8px;padding:9px;margin-right:10px}.topbar{align-items:flex-start;gap:8px}.topbar>div:first-of-type{flex:1}.topbar h1{font-size:18px}.top-actions{gap:7px}.secure-pill{font-size:0;padding:9px}.secure-pill i{margin:0}.help-btn span{display:none}.hero{grid-template-columns:1fr}.hero-copy{padding:30px 25px 20px}.hero h2{font-size:43px}.hero-art{min-height:245px}.orbit{width:230px;height:230px}.orbit-two{width:180px;height:180px}.figure{transform:translate(-50%,-48%) scale(.82)}.stat-grid{gap:8px}.stat-card{padding:12px 9px;grid-template-columns:28px 1fr;column-gap:6px}.stat-icon{width:27px;height:27px;font-size:13px}.stat-card strong{font-size:21px}.stat-card small{font-size:8px}.bottom-grid{grid-template-columns:1fr}.garment-grid{grid-template-columns:repeat(2,1fr)}.scan-layout{grid-template-columns:1fr}.scan-side{order:-1}.scan-side .assistant-avatar,.scan-side h3,.scan-side>p,.assistant-list,.device-box,.privacy-mini{display:none}.scan-side{padding:12px 15px}.scan-side:after{content:"Follow the on-screen prompts. Your camera frames stay in this browser demo.";font-size:10px;color:#7c887e}.stepper{gap:5px}.step{font-size:8px;gap:4px}.step i{width:22px;height:22px}.scan-main{padding:19px 15px}.form-grid{gap:10px}.capture-choice{gap:7px}.choice{padding:10px 7px;grid-template-columns:23px 1fr}.choice b{font-size:10px}.choice small{font-size:8px}.camera-wrap{height:235px}.section-heading h2{font-size:18px}.step-chip{font-size:8px}.saved-card{padding:14px}.saved-card button{white-space:nowrap}}
 @media(max-width:390px){.secure-pill{display:none}.form-grid,.measurement-fields{grid-template-columns:1fr}.step span{display:none}.height-row{align-items:start;flex-direction:column;gap:5px}.height-row small{margin:0}.hero h2{font-size:38px}}
+
+/* Live body-pose detection status */
+.pose-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  margin: 12px 0;
+  border: 1px solid #e5eadd;
+  border-radius: 10px;
+  background: #f4f6ef;
+}
+
+.pose-indicator {
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #a5aaa2;
+}
+
+.pose-status b,
+.pose-status small {
+  display: block;
+}
+
+.pose-status b {
+  font-size: 11px;
+  color: #526d59;
+}
+
+.pose-status small {
+  margin-top: 4px;
+  font-size: 10px;
+  color: #879188;
+  line-height: 1.5;
+}
+
+.pose-status.detected {
+  background: #edf5eb;
+  border-color: #cbdcc6;
+}
+
+.pose-status.detected .pose-indicator {
+  background: #5c9a65;
+}
+
+.pose-status.warning {
+  background: #fbf3e8;
+  border-color: #ead8bd;
+}
+
+.pose-status.warning .pose-indicator {
+  background: #d39a4c;
+}
+
+.pose-status.error {
+  background: #f9eeee;
+  border-color: #ead0d0;
+}
+
+.pose-status.error .pose-indicator {
+  background: #bd6969;
+}
+
+#camera {
+  position: relative;
+  z-index: 1;
+}
+
+.camera-wrap {
+  position: relative;
+}
+
+#camera {
+  position: relative;
+  z-index: 1;
+}
+
+#poseCanvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+
+.camera-wrap {
+  width: min(100%, 360px);
+  height: auto;
+  aspect-ratio: 9 / 16;
+  max-height: 65vh;
+  margin: 18px auto 12px;
+}
+
+.camera-overlay {
+  z-index: 3;
+}
+
+/* MediaPipe skeleton overlay */
+.camera-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.camera-wrap video {
+  position: relative;
+  z-index: 1;
+}
+
+#poseCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.camera-overlay {
+  z-index: 3;
+}
+
+.pose-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  margin: 10px 0 14px;
+  border-radius: 9px;
+  background: #f0f4ed;
+  color: #526d59;
+  font-size: 11px;
+}
+
+.pose-indicator {
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #d4a34c;
+}
+
+.pose-indicator[data-state="ready"] {
+  background: #48a66b;
+}
+
+.pose-indicator[data-state="error"] {
+  background: #d66b61;
+}
