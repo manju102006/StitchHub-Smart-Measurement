@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#e9eee5">
+  <title>StitchHub | Smart Body Measurements</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">S</span><span>stitch<span class="brand-light">hub</span><small>SMART MEASUREMENTS</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" data-view="dashboard"><span>⌂</span> Overview</button>
+      <button class="nav-item" data-view="scan"><span>◎</span> New body scan</button>
+      <button class="nav-item" data-view="profiles"><span>▤</span> Measurement profiles</button>
+      <button class="nav-item" data-view="history"><span>◷</span> Scan history</button>
+      <div class="sidebar-bottom">
+        <div class="privacy-card"><span class="privacy-icon">⌑</span><b>Your measurements, your control</b><p>Camera frames are processed in this browser and are not uploaded by this demo.</p></div>
+        <div class="profile-mini"><div class="avatar">M</div><div><b>My workspace</b><small>Local demo profile</small></div><span class="more">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu">☰</button>
+        <div><span class="eyebrow">PERSONAL FITTING STUDIO</span><h1 id="pageTitle">Good day! <span>Let's get your fit right.</span></h1></div>
+        <div class="top-actions"><span class="secure-pill"><i></i> Private session</span><button class="help-btn" id="helpBtn">? <span>Help</span></button></div>
+      </header>
+
+      <section class="view active" id="dashboard">
+        <div class="hero">
+          <div class="hero-copy"><span class="tag">THE SMARTER WAY TO GET MEASURED</span><h2>A better fit<br><em>starts with you.</em></h2><p>Create a personal measurement profile with guided phone capture and verified measurements. No special scanner required.</p><button class="primary-btn" data-go="scan">Start a measurement <span>→</span></button><div class="hero-note"><span>✦</span> Works on supported Android and iPhone browsers</div></div>
+          <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="figure"><div class="figure-head"></div><div class="figure-body"></div><div class="figure-arm left"></div><div class="figure-arm right"></div><div class="figure-leg left"></div><div class="figure-leg right"></div><div class="measure-line ml1"></div><div class="measure-line ml2"></div><div class="measure-line ml3"></div></div><div class="art-label label-top">BODY PROFILE <b>01</b></div><div class="art-label label-bottom">PERSONAL FIT · PRIVATE BY DESIGN</div></div>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">YOUR WORKSPACE</span><h2>Measurement overview</h2></div><button class="text-btn" data-go="history">View history →</button></div>
+        <div class="stat-grid">
+          <article class="stat-card"><span class="stat-icon sage">▤</span><span class="stat-label">Saved profiles</span><strong id="profileCount">0</strong><small>Garment-specific profiles</small></article>
+          <article class="stat-card"><span class="stat-icon peach">◎</span><span class="stat-label">Scan sessions</span><strong id="scanCount">0</strong><small>Sessions on this device</small></article>
+          <article class="stat-card"><span class="stat-icon lilac">✓</span><span class="stat-label">Verified readings</span><strong id="verifiedCount">0</strong><small>Manually confirmed values</small></article>
+        </div>
+        <div class="bottom-grid">
+          <article class="panel quick-panel"><div class="panel-head"><div><span class="eyebrow">GET STARTED</span><h3>Choose your garment</h3></div><span class="soft-icon">✦</span></div><div class="garment-grid">
+            <button class="garment" data-garment="Blouse"><span>✿</span><b>Blouse</b><small>Ladies</small></button><button class="garment" data-garment="Chudi"><span>♧</span><b>Chudi / Kurti</b><small>Ladies</small></button><button class="garment" data-garment="Shirt"><span>◇</span><b>Shirt</b><small>Gents</small></button><button class="garment" data-garment="Pants"><span>▥</span><b>Pants</b><small>All</small></button>
+          </div></article>
+          <article class="panel tips-panel"><span class="eyebrow">BEFORE YOU SCAN</span><h3>A few small things make a big difference.</h3><ul><li><span>01</span> Wear close-fitting clothing.</li><li><span>02</span> Stand naturally with arms slightly away.</li><li><span>03</span> Use even lighting and a clear background.</li><li><span>04</span> Verify key readings with a flexible tape.</li></ul></article>
+        </div>
+        <div class="notice"><span>ⓘ</span><div><b>Measurement accuracy matters.</b> This prototype guides image capture and provides a measurement workspace. It does not yet produce validated body circumferences from images. Use tape-measured values for tailoring.</div></div>
+      </section>
+
+      <section class="view" id="scan">
+        <div class="section-heading scan-heading"><div><span class="eyebrow">GUIDED CAPTURE</span><h2>Create a measurement profile</h2><p>Follow each step. You can switch to manual measurements at any time.</p></div><span class="step-chip" id="stepChip">STEP 01 / 04</span></div>
+        <div class="stepper"><div class="step active" data-step="1"><i>1</i><span>Setup</span></div><div class="step-line"></div><div class="step" data-step="2"><i>2</i><span>Capture</span></div><div class="step-line"></div><div class="step" data-step="3"><i>3</i><span>Measurements</span></div><div class="step-line"></div><div class="step" data-step="4"><i>4</i><span>Review</span></div></div>
+        <div class="scan-layout">
+          <div class="panel scan-main">
+            <div class="wizard-page active" id="wizard1">
+              <span class="eyebrow">01 · PERSONALISE</span><h3>Let's set up your scan.</h3><p class="muted">Choose the garment profile and the capture method that works best for you.</p>
+              <div class="form-grid"><label>Profile name<input id="profileName" value="My measurements" maxlength="40"></label><label>Garment type<select id="garmentType"><option>Blouse</option><option>Chudi</option><option>Shirt</option><option>Pants</option><option>General</option></select></label><label>Height (cm)<input id="heightCm" type="number" min="100" max="230" placeholder="e.g. 165"></label><label>Preferred circumference unit<select id="unit"><option value="in">Inches (in)</option><option value="cm">Centimetres (cm)</option></select></label></div>
+              <div class="capture-choice"><label class="choice selected"><input type="radio" name="captureMode" value="tripod" checked><span class="choice-icon">◉</span><b>Tripod self-scan</b><small>Phone stays still while you rotate slowly.</small></label><label class="choice"><input type="radio" name="captureMode" value="helper"><span class="choice-icon">↻</span><b>Helper-assisted scan</b><small>A helper moves around you with the phone.</small></label></div>
+              <div class="consent"><input type="checkbox" id="consent"><label for="consent">I consent to using my camera for this session. I understand that this demo keeps captured frames in browser memory and does not upload them.</label></div>
+              <div class="wizard-actions"><span class="muted tiny">You can cancel at any time.</span><button class="primary-btn" id="toCapture">Continue to camera →</button></div>
+            </div>
+            <div class="wizard-page" id="wizard2">
+              <span class="eyebrow">02 · CAPTURE</span><h3 id="captureTitle">Capture your views.</h3><p class="muted" id="captureDescription">Keep the phone steady and rotate slowly through each guided view.</p>
+              <div class="camera-wrap"><video id="camera" autoplay playsinline muted></video><canvas id="captureCanvas" hidden></canvas><div class="camera-placeholder" id="cameraPlaceholder"><div class="camera-symbol">◎</div><b>Your camera preview will appear here</b><small>Allow camera access when your browser asks.</small></div><div class="camera-overlay"><span id="cameraStatus">CAMERA NOT STARTED</span><span id="frameCount">0 / 8 VIEWS</span></div></div>
+              <div class="capture-toolbar"><button class="secondary-btn" id="startCamera">Start camera</button><button class="secondary-btn" id="captureFrame" disabled>Capture view</button><button class="secondary-btn" id="stopCamera" disabled>Stop camera</button></div>
+              <div class="capture-progress"><div><span id="captureProgressText">Capture 8 views around the body</span><b id="capturePercent">0%</b></div><div class="progress-track"><i id="captureProgress"></i></div></div>
+              <div class="view-points" id="viewPoints"><span class="current">Front</span><span>Front 45°</span><span>Side</span><span>Back 45°</span><span>Back</span><span>Other side</span><span>Side 45°</span><span>Front return</span></div>
+              <div class="wizard-actions"><button class="text-btn" data-back="1">← Back</button><button class="primary-btn" id="toMeasurements">Continue to measurements →</button></div>
+            </div>
+            <div class="wizard-page" id="wizard3">
+              <span class="eyebrow">03 · MEASURE</span><h3>Add your tape measurements.</h3><p class="muted">Enter readings taken with a flexible measuring tape. These values are the source of truth for tailoring in this prototype.</p>
+              <div class="measurement-toolbar"><span class="unit-note">Circumference and length values</span><div class="unit-switch"><button class="active" data-unit="in">IN</button><button data-unit="cm">CM</button></div></div>
+              <div id="measurementFields" class="measurement-fields"></div>
+              <div class="height-row"><label>Height (centimetres)<input id="reviewHeight" type="number" min="100" max="230" placeholder="Enter height in cm"></label><small>Height always remains in cm.</small></div>
+              <div class="notice compact"><span>ⓘ</span><div>Scan images do not independently determine these measurements. Enter your tape readings and confirm them before saving.</div></div>
+              <div class="wizard-actions"><button class="text-btn" data-back="2">← Back</button><button class="primary-btn" id="toReview">Review profile →</button></div>
+            </div>
+            <div class="wizard-page" id="wizard4">
+              <span class="eyebrow">04 · CONFIRM</span><h3>Your profile is ready to review.</h3><p class="muted">Check every reading before saving it to this browser.</p>
+              <div class="review-summary" id="reviewSummary"></div>
+              <label class="confirm-check"><input type="checkbox" id="confirmMeasurements"> I confirm that these readings were measured using a tape and are correct to the best of my knowledge.</label>
+              <div class="wizard-actions"><button class="text-btn" data-back="3">← Edit measurements</button><button class="primary-btn" id="saveProfile">Save measurement profile</button></div>
+            </div>
+          </div>
+          <aside class="panel scan-side"><span class="eyebrow">SCAN ASSISTANT</span><div class="assistant-avatar">✦</div><h3>Let's get a good scan.</h3><p class="muted">A few tips to improve capture quality.</p><ul class="assistant-list"><li><i>✓</i> Keep your full body in frame.</li><li><i>✓</i> Use bright, even lighting.</li><li><i>✓</i> Avoid loose or flowing clothes.</li><li><i>✓</i> Keep the camera at waist height.</li></ul><div class="device-box"><span class="eyebrow">DEVICE CHECK</span><b id="deviceName">Checking browser…</b><small id="deviceDetails">Camera support is checked when you start.</small></div><div class="privacy-mini"><span>⌑</span><div><b>Private by default</b><small>Captured frames stay in memory and are cleared when you leave or reset the scan.</small></div></div></aside>
+        </div>
+      </section>
+
+      <section class="view" id="profiles"><div class="section-heading"><div><span class="eyebrow">YOUR SAVED DATA</span><h2>Measurement profiles</h2><p>Profiles saved locally in this browser.</p></div><button class="primary-btn" data-go="scan">+ New profile</button></div><div id="profilesList" class="saved-list"></div></section>
+      <section class="view" id="history"><div class="section-heading"><div><span class="eyebrow">YOUR ACTIVITY</span><h2>Scan history</h2><p>Capture sessions recorded on this device.</p></div></div><div id="historyList" class="saved-list"></div></section>
+      <footer>STITCHHUB SMART MEASUREMENTS <span>·</span> A guided measurement prototype</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop" id="helpModal"><div class="modal"><button class="modal-close" id="closeHelp">×</button><span class="eyebrow">HOW IT WORKS</span><h2>A guided start, not a magic scanner.</h2><p>This standalone prototype demonstrates camera capture, device checks, a measurement workflow and local profile saving.</p><ul><li>Captured frames are held temporarily in browser memory.</li><li>Measurements must be entered from a physical tape.</li><li>It does not yet reconstruct a metrically accurate 3D body mesh.</li><li>Use a secure HTTPS site or localhost for camera access.</li></ul><button class="primary-btn" id="gotHelp">Got it</button></div></div>
+  <script src="app.js"></script>
+</body></html>
